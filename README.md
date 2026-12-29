@@ -1,4 +1,4 @@
-```
+
 ## Identitas Anggota Kelompok
 
 | No | Nama Lengkap | NIM |
