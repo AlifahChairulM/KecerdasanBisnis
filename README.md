@@ -1,16 +1,21 @@
 ```
+## Identitas Anggota Kelompok
+
+| No | Nama Lengkap | NIM |
+| :-: | :--- | :-: |
+| 1 | Bylbiss El Haqqie | 123240003 |
+| 2 | Alifah Chairul Munawar | 123240234 |
+| 3 | Reno Miftahudin | 123240248 |
 
 ## Arsitektur Model Data (Star Schema)
 
-Model analitik dirancang menggunakan pendekatan *Star Schema* dengan 1 tabel fakta utama di pusat skema dan 4 tabel dimensi deskriptif di sekelilingnya. Seluruh relasi diatur dengan kardinalitas *Many-to-One* (`*:1`) dan arah filter silang tunggal (*Single Direction*).
-
-| Nama Tabel | Jenis Entitas | Atribut Kunci | Deskripsi & Fungsi Analitik |
-| :--- | :--- | :--- | :--- |
-| `Fact_Sales` | Tabel Fakta | `order_id`, `customer_id`, `product_id`, `seller_id`, `order_purchase_timestamp` | Menyimpan 112.650 baris detail transaksi item pesanan (`price`, `freight_value`, `order_item_id`, `order_status`). |
-| `Dim_Customer` | Tabel Dimensi | `customer_id` (PK) | Menyediakan profil geografis pelanggan (`city`, `state`, `zip_code_prefix`) dan ID pelanggan unik (`customer_unique_id`). |
-| `Dim_Product` | Tabel Dimensi | `product_id` (PK) | Menyediakan klasifikasi kategori produk (Portugis & Inggris) serta spesifikasi dimensi fisik barang. |
-| `Dim_Seller` | Tabel Dimensi | `seller_id` (PK) | Menyediakan identitas dan sebaran wilayah operasional mitra penjual. |
-| `Dim_Time` | Tabel Dimensi | `order_purchase_timestamp` (PK) | Menyediakan hierarki waktu pembelian (`Tahun` dan `Bulan`) untuk analisis deret waktu (*time-series*). |
+| No | Nama Tabel | Jenis Entitas | Atribut Kunci | Deskripsi & Fungsi Analitik |
+| :-: | :--- | :-: | :--- | :--- |
+| 1 | `Fact_Sales` | Tabel Fakta | `order_id`, `customer_id`, `product_id`, `seller_id`, `order_purchase_timestamp` | Menyimpan 112.650 baris detail transaksi item pesanan (`price`, `freight_value`, `order_item_id`, `order_status`). |
+| 2 | `Dim_Customer` | Tabel Dimensi | `customer_id` (PK) | Menyediakan profil geografis pelanggan (`city`, `state`, `zip_code_prefix`) dan ID pelanggan unik (`customer_unique_id`). |
+| 3 | `Dim_Product` | Tabel Dimensi | `product_id` (PK) | Menyediakan klasifikasi kategori produk (Portugis & Inggris) serta spesifikasi dimensi fisik barang. |
+| 4 | `Dim_Seller` | Tabel Dimensi | `seller_id` (PK) | Menyediakan identitas dan sebaran wilayah operasional mitra penjual. |
+| 5 | `Dim_Time` | Tabel Dimensi | `order_purchase_timestamp` (PK) | Menyediakan hierarki waktu pembelian (`Tahun` dan `Bulan`) untuk analisis deret waktu (*time-series*). |
 
 ## Cara Membuka dan Menghubungkan Ulang di Perangkat Lain
 
